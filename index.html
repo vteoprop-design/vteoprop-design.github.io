@@ -173,9 +173,10 @@ html{scroll-behavior:smooth}
 
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 
+<script src="data.js"></script>
 <script>
-const DATA=[];
-const PH={};
+const DATA=window.SITE_DATA||[];
+const PH=window.SITE_PH||{};
 const img=p=>PH[p]||'photos/'+p+'.jpg';
 const PHONE='60122489686';
 const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
@@ -202,9 +203,7 @@ function card(l,i){
    <div class="pr">${price}${price&&rent?' <small>·</small> ':''}${rent}</div>
    <div class="tt">${esc(l.title)}</div>
    <div class="specs">
-    <div>Tenure <b>${esc(fact(l,'Tenure')||'-')}</b></div><div>Land <b>${l.land?n0(l.land)+' sf':'-'}</b></div>
-    <div>Built-up <b>${l.bu?n0(l.bu)+' sf':'-'}</b></div><div>Power <b>${esc(fact(l,'Power Supply')||'-')}</b></div>
-    <div>Ceiling <b>${esc(fact(l,'Ceiling Height')||'-')}</b></div><div>Location <b>${esc(l.loc||'-')}</b></div>
+    ${[['Tenure',fact(l,'Tenure')],['Land',l.land?n0(l.land)+' sf':''],['Built-up',l.bu?n0(l.bu)+' sf':''],['Power',fact(l,'Power Supply')],['Ceiling',fact(l,'Ceiling Height')],['Location',l.loc]].filter(r=>r[1]).map(r=>`<div>${r[0]} <b>${esc(r[1])}</b></div>`).join('')}
    </div>
    <div class="id"><span>Listing ID</span><span>${esc(l.id)}</span></div>
   </div></article>`;
